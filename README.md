@@ -1,6 +1,12 @@
 # RevitGAD for Autodesk Revit 2026
 
-RevitGAD adds a dockable AI chat pane to Revit for Windows. Open **Add-Ins → RevitGAD Chat**, choose Anthropic or an OpenAI-compatible provider in **Settings**, then ask about the active project. Custom endpoints support local models. Provider credentials are encrypted for the Windows user. Ctrl+Enter sends the prompt. Stop cancels pending requests.
+A persistent AI agent inside Revit 2026, making one more profession obsolete. Ask it to list the levels, inspect a door’s parameters, or draw a four-metre wall on Level 1. Review the proposed change in Revit and undo it with Revit’s own Undo command.
+
+Open **Add-Ins → RevitGAD Chat**, choose Anthropic or an OpenAI-compatible provider in **Settings**, then ask about the active project. Custom endpoints support local models. Provider credentials are encrypted for the Windows user. Ctrl+Enter sends the prompt. Stop cancels pending requests.
+
+**Other plugins in the GAD family**
+
+[AutoGAD for AutoCAD](https://github.com/dvdobrovolskiy/AutoGAD) · [FreeGAD for FreeCAD](https://github.com/dvdobrovolskiy/FreeGAD) · [ArchiGAD for Archicad](https://github.com/dvdobrovolskiy/ArchiGAD) · [KiGAD for KiCad](https://github.com/dvdobrovolskiy/KiGAD)
 
 ## Install
 
