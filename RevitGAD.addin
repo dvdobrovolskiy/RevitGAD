@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RevitAddIns>
+  <AddIn Type="Application">
+    <Name>RevitGAD</Name>
+    <Assembly>RevitGAD\RevitGAD.dll</Assembly>
+    <AddInId>76EE37C6-E99C-4D23-B902-936B46B44B53</AddInId>
+    <FullClassName>RevitGAD.App</FullClassName>
+    <VendorId>DGAD</VendorId>
+    <VendorDescription>Dmitriy Dobrovolskiy</VendorDescription>
+    <AllowLoadingIntoExistingSession>No</AllowLoadingIntoExistingSession>
+  </AddIn>
+</RevitAddIns>

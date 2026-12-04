@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><TargetFramework>net8.0-windows</TargetFramework><PlatformTarget>x64</PlatformTarget><RevitDir Condition="'$(RevitDir)' == ''">$(ProgramW6432)\Autodesk\Revit 2026</RevitDir></PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\RevitGAD.csproj"/>
+    <Reference Include="RevitAPI" HintPath="$(RevitDir)\RevitAPI.dll" Private="false"/>
+    <Reference Include="RevitAPIUI" HintPath="$(RevitDir)\RevitAPIUI.dll" Private="false"/>
+  </ItemGroup>
+</Project>
