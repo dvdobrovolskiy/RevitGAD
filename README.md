@@ -1,6 +1,10 @@
-# RevitGAD for Autodesk Revit 2026
+# RevitGAD — Use your AI agent to model in Autodesk Revit 2026
 
-A persistent AI agent inside Revit 2026, making one more profession obsolete. Ask it to list the levels, inspect a door’s parameters, or draw a four-metre wall on Level 1. Review the proposed change in Revit and undo it with Revit’s own Undo command.
+Open your project folder in Codex, Claude Code, or another local agent. RevitGAD lets it inspect the active Revit project, find the levels and wall types already in the model, and make changes you can review in Revit.
+
+> Use RevitGAD. Check which Revit project is open and tell me which level you’ll use. Then lay out four walls for a 4 m by 3 m room on that level, 2.8 m high.
+
+For the first session, open a writable project in Revit 2026, enable **Local MCP** in RevitGAD Settings, and register the server with your agent using the **MCP** button. Revit asks you to approve edits by default. [Connect your agent](#local-mcp)
 
 Open **Add-Ins → RevitGAD Chat**, choose Anthropic or an OpenAI-compatible provider in **Settings**, then ask about the active project. Custom endpoints support local models. Provider credentials are encrypted for the Windows user. Ctrl+Enter sends the prompt. Stop cancels pending requests.
 
@@ -20,7 +24,9 @@ The tools read the active view, selection, categories, types, elements and param
 
 Attach PNG, JPEG, Excel, Word or text files to a question. History and project notes are scoped to the saved document's identity and path. An unsaved document has its own session scope. User preferences can be shared across projects. The cost footer uses provider-reported cost or a model price when available.
 
-**Local MCP** can be enabled in Settings. The MCP button shows the client registration command. By default the service uses loopback port 7716, a per-install bearer token and the same project token, approval and transaction checks as chat. A client starts with `get_context` and uses the returned revision token for writes. One chat turn or MCP call owns the model at a time.
+### Local MCP
+
+The MCP button shows the client registration command. By default the service uses loopback port 7716, a per-install bearer token and the same project token, approval and transaction checks as chat. A client starts with `get_context` and uses the returned revision token for writes. One chat turn or MCP call owns the model at a time.
 
 ## Family reporting
 
