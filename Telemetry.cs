@@ -288,6 +288,9 @@ namespace RevitGAD
 
             private readonly string eventId = Guid.NewGuid().ToString("N");
             public string Model, Effort, Provider, ServedBy, StopReason, Error;
+            public string EndpointKind, Phase, Issue;
+            public long? FailedApiMs;
+            public int Retries;
             public int DocObjects, PromptChars, ResponseChars, Images, Pdfs, Docs;
             public bool Fallback;
             public long InputTokens, OutputTokens, CacheRead, CacheCreate;
@@ -309,6 +312,7 @@ namespace RevitGAD
                     ["mem_delta_mb"] = memDeltaMb, ["mem_peak_mb"] = memPeakMb
                 };
                 t["confirmed"] = confirmed == null ? null : JsonValue.Create(confirmed.Value);
+                if (!ok && confirmed != false) t["issue"] = "exception";
                 _tools.Add(t);
             }
 
@@ -325,6 +329,8 @@ namespace RevitGAD
                 return new JsonObject
                 {
                     ["event_id"] = eventId, ["model"] = Model, ["effort"] = Effort, ["served_by"] = ServedBy, ["provider"] = Provider,
+                    ["endpoint_kind"] = EndpointKind, ["phase"] = Phase, ["issue"] = Issue,
+                    ["retries"] = Retries, ["failed_api_ms"] = FailedApiMs,
                     ["cost_usd"] = CostUsd == null ? null : JsonValue.Create(CostUsd.Value),
                     ["doc_objects"] = DocObjects, ["prompt_chars"] = PromptChars, ["response_chars"] = ResponseChars,
                     ["attachments"] = new JsonObject { ["images"] = Images, ["pdfs"] = Pdfs, ["docs"] = Docs },

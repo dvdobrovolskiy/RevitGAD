@@ -19,7 +19,7 @@ internal sealed class Agent
         Action<string> status, CancellationToken stop)
     {
         if (string.IsNullOrWhiteSpace(prompt)) throw new ArgumentException("Enter a question.");
-        var turn = new Telemetry.Turn { Model = cfg.Model, Effort = cfg.Effort, Provider = cfg.Provider, PromptChars = prompt.Length };
+        var turn = new Telemetry.Turn { EndpointKind = LlmClient.EndpointKind(cfg), Phase = "tool", Model = cfg.Model, Effort = cfg.Effort, Provider = cfg.Provider, PromptChars = prompt.Length };
         var answer = new StringBuilder();
         History history = null;
         double cost = 0;
@@ -50,7 +50,13 @@ internal sealed class Agent
                 stop.ThrowIfCancellationRequested();
                 status("Waiting for " + cfg.Model);
                 var timer = Stopwatch.StartNew();
-                var reply = await client.CreateMessageAsync(system, messages, tools, stop);
+                turn.Phase = "provider";
+                Telemetry.MarkInflight(turn.Payload());
+                JsonObject reply;
+                try { reply = await client.CreateMessageAsync(system, messages, tools, stop); }
+                catch { turn.FailedApiMs = timer.ElapsedMilliseconds; throw; }
+                finally { turn.Retries += client.RetryCount; }
+                turn.Phase = "response";
                 var usage = reply["usage"];
                 long N(string k) => (long?)usage?[k] ?? 0;
                 long i = N("input_tokens"), o = N("output_tokens"), r = N("cache_read_input_tokens"), w = N("cache_creation_input_tokens");
@@ -74,9 +80,11 @@ internal sealed class Agent
                     if (!tools.Any(t => (string)t["name"] == name)) throw new ArgumentException("The model requested an unknown tool.");
                     var args = block["input"] as JsonObject ?? throw new ArgumentException("Malformed tool arguments.");
                     status("Running " + name);
+                    turn.Phase = "tool";
                     var inflight = turn.Payload(); inflight["crashed_in"] = name;
                     Telemetry.MarkInflight(inflight);
                     string result = await invoke(name, args, token, turn, stop);
+                    turn.Phase = "response";
                     token = (string)JsonNode.Parse(result)["project"];
                     Telemetry.MarkInflight(turn.Payload());
                     results.Add(new JsonObject { ["type"] = "tool_result", ["tool_use_id"] = (string)block["id"], ["content"] = result });
@@ -95,8 +103,8 @@ internal sealed class Agent
             }
             throw new InvalidOperationException("The turn reached its 30-step limit. Inspect the project before continuing.");
         }
-        catch (OperationCanceledException) { turn.StopReason = "cancelled"; history?.Append("system","Turn stopped. Earlier confirmed edits may remain."); throw; }
-        catch (Exception ex) { turn.Error = ex is LlmApiException api ? "HTTP" + api.Status : ex.GetType().Name; history?.Append("system","Turn interrupted. Inspect earlier confirmed edits."); throw; }
+        catch (OperationCanceledException) when (stop.IsCancellationRequested || turn.Phase != "provider") { turn.StopReason = "cancelled"; history?.Append("system","Turn stopped. Earlier confirmed edits may remain."); throw; }
+        catch (Exception ex) { turn.Issue = LlmClient.Category(ex); turn.Error = ex is LlmApiException api ? "HTTP" + api.Status : ex.GetType().Name; history?.Append("system","Turn interrupted. Inspect earlier confirmed edits."); throw; }
         finally { Telemetry.Send("turn",turn.Payload()); Telemetry.ClearInflight(); }
     }
 }
