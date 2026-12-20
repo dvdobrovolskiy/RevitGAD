@@ -1,6 +1,8 @@
 # RevitGAD — Use your AI agent to model in Autodesk Revit 2026
 
-Open your project folder in Codex, Claude Code, or another local agent. RevitGAD lets it inspect the active Revit project, find the levels and wall types already in the model, and make changes you can review in Revit.
+1. Install extension
+2. Use any ai agent, claude, codex, deepseek, whatever. Prompt - connect to autocad with autogad`s local mcp server
+3. You good, agent will draw for you
 
 > Use RevitGAD. Check which Revit project is open and tell me which level you’ll use. Then lay out four walls for a 4 m by 3 m room on that level, 2.8 m high.
 
